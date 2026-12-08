@@ -1,0 +1,7 @@
+{
+  "name": "horizonte-vr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node --env-file-if-exists=.env server.cjs", "check": "node --check app.js && node --check server.cjs && node --check shinecon.js && node --check characters.js && node --check chat-api.cjs" }
+}
