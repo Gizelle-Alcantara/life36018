@@ -5,7 +5,7 @@ module.exports=async function(req,res){
  if(!process.env.OPENAI_API_KEY)return json(res,503,{error:'Configure OPENAI_API_KEY no servidor para ativar a IA.'});
  if(req.headers.origin&&![`http://${req.headers.host}`,`https://${req.headers.host}`].includes(req.headers.origin))return json(res,403,{error:'Origem inválida.'});
  if(inflight>=4)return json(res,429,{error:'Aguarde e tente novamente.'});
- let raw='';try{for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>16000)return json(res,413,{error:'Conversa muito longa.'});}
+ let raw='';try{if(req.body!==undefined){raw=typeof req.body==='string'?req.body:JSON.stringify(req.body);if(Buffer.byteLength(raw)>16000)return json(res,413,{error:'Conversa muito longa.'});}else{for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>16000)return json(res,413,{error:'Conversa muito longa.'});}}
  const data=JSON.parse(raw),{characters}=await import('./characters.js');const p=characters.find(p=>p.id===data.character);
  if(!p||!Array.isArray(data.messages)||!data.messages.length||data.messages.length>20||data.messages.some(m=>!['user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1800)||data.messages.at(-1).role!=='user')return json(res,400,{error:'Mensagem inválida.'});
  inflight++;try{
