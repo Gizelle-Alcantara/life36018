@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env server.cjs",
-    "check": "node --check app.js && node --check server.cjs && node --check shinecon.js && node --check characters.js && node --check chat-api.cjs",
+    "check": "node --check app.js && node --check server.cjs && node --check shinecon.js && node --check characters.js && node --check chat-api.cjs && node --check avatars.js && node --check build.mjs",
     "build": "node build.mjs"
   },
   "engines": {

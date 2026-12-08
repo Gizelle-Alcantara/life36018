@@ -1,39 +1,46 @@
-# Horizonte VR — Life36018
+# Life36018 — Horizonte VR
 
-Projeto independente de exploração 3D para público adulto. Dois ambientes inspirados em espaços reais: praça urbana e jardim, com três personagens adultos estilizados, caminhada animada, diálogos roteirizados e voz sintetizada pelo navegador. Sem conteúdo sexual explícito. A confirmação etária é autodeclaração, não verificação de identidade.
+Simulador 3D para adultos, com praia naturista, praça urbana, jardim e quatro personagens fictícios com conversas por IA. Interface em português, modo celular Shinecon e suporte WebXR.
 
 ## Executar
 
-Requer Node.js. Na pasta deste projeto:
+Requer Node.js 22. Na pasta do projeto:
 
 ```sh
 npm start
 ```
 
-Abra http://localhost:4180. Não precisa instalar dependências. A biblioteca Three.js está incluída em `vendor`, com licença MIT. Para verificar sintaxe: `npm run check`.
+Abra http://localhost:4180. Não há dependências para instalar. `npm run check` verifica a sintaxe e `npm run build` prepara os arquivos públicos para hospedagem.
 
-## Controles e óculos
+## Personagens humanos
 
-Computador: WASD ou setas para caminhar, arraste para olhar, E para conversar a até 3,2 metros de alguém. Celular: arraste e use as setas na tela. Voltar abre a seleção de ambiente.
+Clara (28), Rafael (32), Marina (30) e André (35) usam modelos humanos 3D texturizados, com rostos, cabelo, roupas e proporções humanas. Os quatro arquivos GLB somam aproximadamente 7 MB e são servidos junto do projeto. Não representam pessoas reais. Modelos gerados por Mint, disponibilizados pelo autor sob CC0 1.0; fontes em [assets/characters/LICENSE.md](assets/characters/LICENSE.md).
 
-Óculos com navegador WebXR: entre na experiência e clique em Entrar em VR. Gatilho inicia uma fala de personagem próximo; analógico move o usuário. As falas em VR dependem da opção de voz. A saída da sessão usa o comando de sistema dos óculos. WebXR exige localhost ou HTTPS e hardware/navegador compatível. O servidor incluído atende apenas o computador local; para óculos, publique os arquivos estáticos em HTTPS. Não há modo de tela dividida para Cardboard/Shinecon.
+São modelos de estilo realista para tempo real, com limitações visíveis em aproximações do rosto. Não equivalem a humanos digitais cinematográficos. Os modelos são vestidos e estáticos, sem esqueleto, caminhada, expressões faciais ou sincronização labial; o simulador aplica somente um movimento sutil de postura e orientação. A praia mantém o contexto naturista adulto, mas esses avatares preservam as roupas originais.
 
-## Escopo
+Use os botões Clara, Rafael, Marina e André para se aproximar de cada personagem. O carregamento mostra progresso e permite tentar novamente em caso de falha. Os modelos carregados são reutilizados na troca de cenários.
 
-Protótipo procedural: geometria e iluminação 3D, sem fotorealismo, captura de movimento, pessoas reais, multiplayer ou IA generativa. Diálogos e animações são locais. A voz depende de recursos e vozes instaladas no navegador. Não há coleta de dados nem backend. O rastreamento e os controles precisam de validação no headset de destino. Use em área desobstruída; pare se sentir desconforto.
+## Controles
 
-## Outro repositório
+- Computador: WASD/setas para caminhar, arraste para olhar, E ou Conversar para iniciar uma conversa a menos de 3,2 m de alguém.
+- Celular: arraste para olhar e use as setas na tela. Use o painel Encontre alguém para se aproximar dos personagens.
+- Shinecon: entre na experiência, escolha Celular · Shinecon, autorize os sensores e coloque o aparelho na horizontal. Olhe para baixo e mire por 1,5 s nos botões para se aproximar dos personagens, ouvir falas locais, centralizar ou sair.
+- WebXR: use Entrar em VR em um navegador e headset compatíveis. Analógico para caminhar, gatilho para uma fala local. Saída pelo sistema dos óculos.
 
-Copie **todo o conteúdo desta pasta** para o repositório `https://github.com/Gizelle-Alcantara/life36018.git`. Nenhum arquivo da pasta superior é necessário. Não inclua o simulador de segurança do trabalho.
+Shinecon usa duas câmeras com separação virtual de 64 mm. Não inclui correção óptica específica das lentes ou rastreamento de posição. Sensores no celular exigem HTTPS. Validação física no aparelho e nos óculos ainda necessária. Use em área livre e interrompa se sentir desconforto.
 
-## Atualização: praia naturista, Shinecon e IA online
+## IA online
 
-A praia é o ambiente inicial: mar com movimento suave, areia, coqueiros e guarda-sóis. Os quatro personagens são adultos fictícios de 28 a 35 anos, com corpos estilizados sem anatomia íntima detalhada. Não é fotorealista.
+Copie `.env.example` para `.env` e configure `OPENAI_API_KEY` no servidor. `OPENAI_MODEL` é opcional. Não coloque chaves no navegador ou no Git. Execute `npm start`.
 
-**Shinecon:** depois de entrar, escolha Celular · Shinecon, autorize os sensores e use o aparelho na horizontal. Há duas câmeras com separação virtual de 64 mm. Olhe para baixo e mire por 1,5 s nos botões para se aproximar dos personagens, ouvir falas locais, centralizar ou sair. Sem correção óptica específica das lentes ou rastreamento de posição. Sensores exigem HTTPS no celular. Validação física no aparelho ainda pendente.
+Aproxime-se de alguém fora do modo dos óculos, clique Conversar e digite na caixa de IA. O histórico fica na memória do navegador por personagem e desaparece ao recarregar. As mensagens digitadas são enviadas à OpenAI. Sem chave, a interface informa indisponibilidade; não inventa uma resposta de IA. Voz sintetizada depende das vozes disponíveis no navegador.
 
-**IA online:** exige Node.js 22+ e backend Node ativo. Copie `.env.example` para `.env` e preencha OPENAI_API_KEY somente localmente; OPENAI_MODEL pode ser ajustado. Execute `npm start`. Aproxime-se de um personagem fora do modo dos óculos, clique Conversar e envie uma mensagem na caixa de IA. Histórico em memória por personagem, apagado ao recarregar. No Shinecon, o menu Conversar reproduz apenas falas roteirizadas; retire o celular para digitar na caixa de IA. Voz sintetizada depende do navegador. Mensagens digitadas são enviadas à OpenAI; a chave fica no servidor. A configuração exige conta e créditos de API próprios.
+No Shinecon e no WebXR, Conversar reproduz falas roteirizadas; a caixa de IA é usada fora dos óculos. Não há reconhecimento de voz.
 
-GitHub Pages sozinho não executa a rota `/api/chat`. Hospede o servidor Node junto da interface para ativar IA. Antes de disponibilizar o backend publicamente, acrescente autenticação e quotas por usuário; o servidor incluído é um protótipo local. Sem chave configurada, a interface informa indisponibilidade e não simula uma resposta de IA.
+## Hospedagem
 
-As instruções desta atualização substituem as limitações anteriores sobre ausência de tela dividida e backend.
+Na Vercel, `vercel.json` publica os arquivos de `public/`, gerados por `build.mjs`, e a função Node `api/chat.js` atende `/api/chat`. O JavaScript 3D roda somente no navegador. Configure a chave como variável de ambiente do servidor da hospedagem para ativar a IA.
+
+GitHub Pages sozinho não executa a função de IA. O servidor local `server.cjs` atende somente localhost. Antes de disponibilizar uma chave de IA a usuários públicos, acrescente autenticação e quotas por usuário; o limite em memória é apenas uma proteção básica de concorrência.
+
+A confirmação de 18 anos é uma autodeclaração, não uma verificação de identidade. Não há multiplayer, pessoas reais ao vivo ou conteúdo sexual explícito.
